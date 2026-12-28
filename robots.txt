@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://interiknow-cloud.github.io/kamel-construction/sitemap.xml

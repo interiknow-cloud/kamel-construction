@@ -3,7 +3,7 @@ window.KAMEL_SITE = {
   "business": "Kamel Construction",
   "email": "Ujkakol@aol.com",
   "location": "Yonkers, NY",
-  "siteUrl": "",
+  "siteUrl": "https://interiknow-cloud.github.io/kamel-construction/",
   "seoTitle": "Kamel Construction | Masonry & Concrete Contractor in Yonkers, NY",
   "description": "Kamel Construction provides brickwork, pointing, concrete, basement and property repairs in Yonkers, Westchester and the NY, CT and NJ tri-state area.",
   "socialImage": "assets/social-preview.png",
