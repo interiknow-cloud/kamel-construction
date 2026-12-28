@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Site editor | Kamel Construction</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="editor.css"></head>
+<body>
+<main id="gate" class="gate">
+  <form id="unlock-form" class="gate-card">
+    <a class="back-link" href="index.html">← Back to website</a>
+    <div class="gate-mark" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+    <p class="eyebrow">KAMEL CONSTRUCTION</p>
+    <h1>Site editor</h1>
+    <p>Enter the editor password to open the visual editor.</p>
+    <label for="editor-password">Editor password</label>
+    <input id="editor-password" type="password" autocomplete="current-password" required>
+    <p id="gate-error" class="error" role="alert"></p>
+    <button class="primary" type="submit">Open editor <span aria-hidden="true">→</span></button>
+  </form>
+</main>
+<div id="editor" class="editor" hidden>
+  <header class="editor-header">
+    <div class="editor-identity"><img src="assets/mark.svg" alt=""><div><strong>Kamel</strong><span>Site editor</span></div></div>
+    <div class="save-status" id="save-status" role="status">Saved on this device</div>
+    <div class="header-actions">
+      <button id="undo" title="Undo" aria-label="Undo">↶</button><button id="redo" title="Redo" aria-label="Redo">↷</button>
+      <a href="index.html" target="_blank" rel="noopener">Live site ↗</a>
+      <button id="export">Export</button><button id="publish" class="primary">Publish</button>
+    </div>
+  </header>
+  <div class="editor-layout">
+    <aside class="structure">
+      <p class="eyebrow">HOME PAGE</p><h2>Sections</h2>
+      <p class="hint">Drag sections to reorder them.</p>
+      <div id="section-list" class="section-list"></div>
+      <button id="add-section" class="add-button">＋ Add section</button>
+      <button id="site-settings" class="settings-button">⚙ &nbsp; Site settings</button>
+    </aside>
+    <main class="workspace">
+      <div class="workspace-bar"><span>Page preview</span><div class="devices" aria-label="Preview size">
+        <button id="desktop" aria-pressed="true">Desktop</button><button id="mobile" aria-pressed="false">Mobile</button>
+      </div></div>
+      <div id="stage" class="stage"><div id="frame-wrap" class="frame-wrap"><iframe id="preview-frame" src="preview.html" title="Editable website preview"></iframe></div></div>
+    </main>
+    <aside class="inspector"><div id="inspector-content"></div></aside>
+  </div>
+</div>
+<dialog id="add-dialog"><div class="dialog-head"><h2>Add a section</h2><button data-close aria-label="Close">×</button></div>
+  <p class="hint">Choose a section or drag it into the section list.</p><div id="type-list" class="type-list"></div></dialog>
+<dialog id="publish-dialog"><form id="publish-form"><div class="dialog-head"><h2>Publish to GitHub</h2><button type="button" data-close aria-label="Close">×</button></div>
+  <p>Commit the current page and uploaded media to your website repository.</p>
+  <label>Repository owner<input name="owner" required placeholder="GitHub username or organization" autocomplete="off"></label>
+  <label>Repository name<input name="repo" required placeholder="kamel-construction" autocomplete="off"></label>
+  <label>Branch<input name="branch" required value="main" autocomplete="off"></label>
+  <label>GitHub access token<input name="token" type="password" required autocomplete="off" placeholder="Enter token for this publish"></label>
+  <p class="hint">Use a token with write access to this repository. It is used for this request and is never saved. Publishing updates the selected branch.</p>
+  <p id="publish-status" role="status"></p><button class="primary" type="submit">Commit and publish</button>
+</form></dialog>
+<script src="unlock.js"></script>
+</body></html>
