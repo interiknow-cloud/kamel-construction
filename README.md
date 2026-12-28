@@ -12,7 +12,7 @@ Open http://localhost:8080 for the website and http://localhost:8080/editor.html
 
 ## Edit the website
 
-Open the editor, enter the password, and select a section. Edit its text and media in the settings panel. Drag section handles to reorder sections, or use the arrow buttons. Add sections with the Add section button. Desktop and Mobile switch the preview size. Drafts are saved in the current browser.
+Open the editor, enter the password, and select a section. Edit its text and media in the settings panel. Drag section handles onto another section in the list or preview to reorder them, or use the arrow buttons. Drop a photo or video onto a supported preview section or project card to replace its media. Add sections with the Add section button. Desktop and Mobile switch the preview size. Drafts are saved in the current browser.
 
 For photos, provide a description of what is visible. For videos, upload MP4 or WebM, provide a description, and add a WebVTT caption file for speech and meaningful sounds. Mark a video as silent only if it has no audio. Files must be under 90 MB each. Check all descriptions and captions before publishing.
 

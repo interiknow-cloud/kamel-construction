@@ -12,3 +12,18 @@ window.drawPreview=function(data,selected,assets){
   }));
 };
 new ResizeObserver(()=>parent.resizePreview?.()).observe(document.documentElement);
+function clearDropTargets(){document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));}
+document.addEventListener('dragover',e=>{
+  const section=e.target.closest('[data-section]');
+  if(!section)return;
+  e.preventDefault();clearDropTargets();section.classList.add('drop-target');
+});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearDropTargets();});
+document.addEventListener('drop',e=>{
+  const section=e.target.closest('[data-section]');clearDropTargets();
+  if(!section)return;
+  e.preventDefault();
+  const cards=[...section.querySelectorAll('.project-card')],card=e.target.closest('.project-card');
+  if(e.dataTransfer.files.length)parent.dropPreviewFile?.(section.dataset.section,cards.indexOf(card),e.dataTransfer.files[0]);
+  else parent.dropPreviewSection?.(e.dataTransfer.getData('text/plain'),section.dataset.section);
+});
