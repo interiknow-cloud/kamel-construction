@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#171717">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}">
-<meta property="og:image" content="${e(image)}"><meta property="og:image:alt" content="Kamel Construction masonry and concrete services">
+<meta property="og:image" content="${e(image)}"><meta property="og:image:alt" content="Kamel Construction general contracting, with masonry and concrete specialties">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}">
 <meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${e(image)}">
 ${url? `<link rel="canonical" href="${e(absolute(d,path))}"><meta property="og:url" content="${e(absolute(d,path))}">`:''}
@@ -20,7 +20,7 @@ ${url? `<link rel="canonical" href="${e(absolute(d,path))}"><meta property="og:u
 </head>`;
   }
   function schema(d){
-    const item={'@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:d.business,email:d.email,
+    const item={'@context':'https://schema.org','@type':'GeneralContractor',name:d.business,email:d.email,
       description:d.description,areaServed:[{'@type':'City',name:'Yonkers'},{'@type':'AdministrativeArea',name:'Westchester County'},{'@type':'State',name:'New York'},{'@type':'State',name:'Connecticut'},{'@type':'State',name:'New Jersey'}],
       address:{'@type':'PostalAddress',addressLocality:'Yonkers',addressRegion:'NY',addressCountry:'US'}};
     if(baseUrl(d)){item.url=baseUrl(d);item.image=absolute(d,d.socialImage||'assets/social-preview.png');}
@@ -29,6 +29,7 @@ ${url? `<link rel="canonical" href="${e(absolute(d,path))}"><meta property="og:u
   function home(d){return head(d,d.seoTitle,d.description)+`<body style="${R.theme(d)}">
 <script type="application/ld+json">${schema(d)}</script>
 ${R.render(d)}
+<script src="site.js" defer></script>
 </body></html>`;}
   function legal(d,kind){
     const privacy=kind==='privacy', name=privacy?'Privacy policy':'Accessibility';
@@ -43,8 +44,8 @@ ${R.render(d)}
 <h2>Need assistance?</h2><p>If you encounter a barrier or need information in another format, email ${email}. Please include the page and a description of the issue if you can.</p>
 <h2>Ongoing improvements</h2><p>We review accessibility as the website changes. New images and videos should be checked for accurate descriptions and captions.</p>`;
     return head(d,`${name} | ${d.business}`,`${name} information for ${d.business}.`,kind+'.html')+
-      `<body style="${R.theme(d)}"><header class="site-header"><div class="header-inner"><a class="brand-link" href="index.html" aria-label="${e(d.business)} home">${R.brand(d)}</a><a class="header-quote" href="index.html">Back to website</a></div></header>
-<main class="legal-main"><h1>${name}</h1>${content}</main><footer class="site-footer"><div class="container footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></div></footer></body></html>`;
+      `<body style="${R.theme(d)}"><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand-link" href="index.html" aria-label="${e(d.business)} home">${R.brand(d)}</a><a class="header-quote" href="index.html">Back to website</a></div></header>
+<main id="main" tabindex="-1" class="legal-main"><h1>${name}</h1>${content}</main><footer class="site-footer"><div class="container footer-links"><a href="index.html">Home</a>${privacy?'<a href="accessibility.html">Accessibility</a>':'<a href="privacy.html">Privacy</a>'}</div></footer></body></html>`;
   }
   function dataFile(d){return 'window.KAMEL_SITE = '+JSON.stringify(d,null,2)+';\n';}
   function generated(d){

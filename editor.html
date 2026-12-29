@@ -30,8 +30,9 @@
   <div class="editor-layout">
     <aside class="structure">
       <p class="eyebrow">HOME PAGE</p><h2>Sections</h2>
-      <p class="hint">Drag sections in the list or onto the preview.</p>
+      <p class="hint">Drag sections to reorder them, or use the up and down buttons.</p>
       <div id="section-list" class="section-list"></div>
+      <p id="list-status" class="sr-only" role="status"></p>
       <button id="add-section" class="add-button">＋ Add section</button>
       <button id="site-settings" class="settings-button">⚙ &nbsp; Site settings</button>
     </aside>
@@ -44,9 +45,9 @@
     <aside class="inspector"><div id="inspector-content"></div></aside>
   </div>
 </div>
-<dialog id="add-dialog"><div class="dialog-head"><h2>Add a section</h2><button data-close aria-label="Close">×</button></div>
+<dialog id="add-dialog" aria-labelledby="add-dialog-title"><div class="dialog-head"><h2 id="add-dialog-title">Add a section</h2><button data-close aria-label="Close">×</button></div>
   <p class="hint">Choose a section to add it to the page.</p><div id="type-list" class="type-list"></div></dialog>
-<dialog id="publish-dialog"><form id="publish-form"><div class="dialog-head"><h2>Publish to GitHub</h2><button type="button" data-close aria-label="Close">×</button></div>
+<dialog id="publish-dialog" aria-labelledby="publish-dialog-title"><form id="publish-form"><div class="dialog-head"><h2 id="publish-dialog-title">Publish to GitHub</h2><button type="button" data-close aria-label="Close">×</button></div>
   <p>Commit the current page and uploaded media to your website repository.</p>
   <label>Repository owner<input name="owner" required placeholder="GitHub username or organization" autocomplete="off"></label>
   <label>Repository name<input name="repo" required placeholder="kamel-construction" autocomplete="off"></label>

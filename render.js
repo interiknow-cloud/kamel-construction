@@ -24,7 +24,7 @@
     const src=esc(resolve(safeUrl(item.image||item.src||'')));
     if(item.mediaType==='video'){
       const track=item.captions? `<track kind="captions" src="${esc(resolve(safeUrl(item.captions)))}" srclang="en" label="English" default>`:'';
-      return `<video class="${cls}" controls playsinline preload="metadata" aria-label="${esc(item.alt)}" ${item.poster? `poster="${esc(resolve(safeUrl(item.poster)))}"`:''}><source src="${src}">${track}Your browser does not support video.</video>`;
+      return `<video class="${cls}" controls playsinline preload="none" tabindex="0" aria-label="${esc(item.alt)}" ${item.poster? `poster="${esc(resolve(safeUrl(item.poster)))}"`:''}><source src="${src}">${track}Your browser does not support video.</video>`;
     }
     return `<img class="${cls}" src="${src}" alt="${esc(item.alt)}" loading="lazy" decoding="async">`;
   }
@@ -33,40 +33,40 @@
     const id=esc(s.id), title=esc(s.title), body=esc(s.text);
     if(s.type==='hero'){
       const image=esc(resolve(safeUrl(s.image)));
-      return `<section id="${id}" class="hero" data-section="${id}">
+      return `<section id="${id}" class="hero" data-section="${id}" tabindex="-1">
         <div class="hero-photo"><img src="${image}" alt="${esc(s.alt)}" fetchpriority="high"><div class="hero-photo-shade"></div>
-        ${s.caption? `<div class="photo-label"><span class="photo-label-index">01 / PROJECT DETAIL</span><span>${esc(s.caption)}</span></div>`:''}</div>
+        ${s.caption? `<div class="photo-label"><span>${esc(s.caption)}</span></div>`:''}</div>
         <div class="hero-inner"><div class="hero-copy">
           <div class="hero-kicker"><span></span>${esc(s.eyebrow)}</div>
           <h1>${title}</h1><p>${body}</p>
-          <div class="hero-actions"><a class="button button-red" href="${quote(data)}">${esc(s.button||'Request a quote')}${icon('arrow')}</a><a class="button button-outline" href="#our-work">View our work</a></div>
+          <div class="hero-actions"><a class="button button-red" href="${quote(data)}">${esc(s.button||'Request a quote')}${icon('arrow')}</a>${data.sections.some(x=>x.type==='projects')? `<a class="button button-outline" href="#${esc(data.sections.find(x=>x.type==='projects').id)}">View our work</a>`:''}</div>
           <div class="hero-location">${icon('pin')}<span>Based in ${esc(data.location)}</span></div>
         </div></div></section>`;
     }
     if(s.type==='services'){
-      return `<section id="${id}" class="section services" data-section="${id}"><div class="container">
+      return `<section id="${id}" class="section services" data-section="${id}" tabindex="-1"><div class="container">
         <div class="section-heading"><div>${label(s)}<h2>${title}</h2></div><p>${body}</p></div>
-        <div class="service-grid">${(s.items||[]).map((v,i)=>`<article class="service-card"><div class="service-card-top"><span class="service-icon">${icon(v.icon)}</span><span class="card-number">${String(i+1).padStart(2,'0')}</span></div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div>
+        <div class="service-grid">${(s.items||[]).map((v,i)=>`<article class="service-card"><div class="service-card-top"><span class="service-icon">${icon(v.icon)}</span><span class="card-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div>
       </div></section>`;
     }
     if(s.type==='projects'){
-      return `<section id="${id}" class="section projects" data-section="${id}"><div class="container">
+      return `<section id="${id}" class="section projects" data-section="${id}" tabindex="-1"><div class="container">
         <div class="section-heading"><div>${label(s)}<h2>${title}</h2></div><p>${body}</p></div>
-        <div class="project-grid">${(s.items||[]).map((v,i)=>`<article class="project-card"><div class="project-media">${media(v,resolve)}</div><div class="project-caption"><span class="project-number">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div></div></article>`).join('')}</div>
+        <div class="project-grid">${(s.items||[]).map((v,i)=>`<article class="project-card"><div class="project-media">${media(v,resolve)}</div><div class="project-caption"><span class="project-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></div></div></article>`).join('')}</div>
       </div></section>`;
     }
     if(s.type==='area'){
-      return `<section id="${id}" class="section area" data-section="${id}"><div class="container area-inner"><div>${label(s)}<h2>${title}</h2><p>${body}</p></div>
+      return `<section id="${id}" class="section area" data-section="${id}" tabindex="-1"><div class="container area-inner"><div>${label(s)}<h2>${title}</h2><p>${body}</p></div>
         <ul class="place-list">${(s.places||[]).map(p=>`<li>${icon('pin')}${esc(p)}</li>`).join('')}</ul></div></section>`;
     }
     if(s.type==='contact'){
-      return `<section id="${id}" class="section contact" data-section="${id}"><div class="container contact-inner"><div>${label(s)}<h2>${title}</h2><p>${body}</p></div>
-        <a class="button button-red" href="${quote(data)}">${esc(s.button||'Email for a quote')}${icon('arrow')}</a></div></section>`;
+      return `<section id="${id}" class="section contact" data-section="${id}" tabindex="-1"><div class="container contact-inner"><div>${label(s)}<h2>${title}</h2><p>${body}</p></div>
+        <a class="button button-red" href="mailto:${esc(data.email)}">${esc(s.button||'Email for a quote')}${icon('arrow')}</a></div></section>`;
     }
     if(s.type==='media'){
-      return `<section id="${id}" class="section extra-media" data-section="${id}"><div class="container">${label(s)}<h2>${title}</h2><p>${body}</p><div class="extra-media-frame">${media(s,resolve)}</div></div></section>`;
+      return `<section id="${id}" class="section extra-media" data-section="${id}" tabindex="-1"><div class="container">${label(s)}<h2>${title}</h2><p>${body}</p><div class="extra-media-frame">${media(s,resolve)}</div></div></section>`;
     }
-    return `<section id="${id}" class="section text-section" data-section="${id}"><div class="container">${label(s)}<h2>${title}</h2><p>${body}</p></div></section>`;
+    return `<section id="${id}" class="section text-section" data-section="${id}" tabindex="-1"><div class="container">${label(s)}<h2>${title}</h2><p>${body}</p></div></section>`;
   }
   function render(data,options={}){
     const resolve=options.resolveAsset||((s)=>s);
@@ -74,14 +74,17 @@
       const s=data.sections.find(x=>x.type===type);return s?`<a href="#${esc(s.id)}">${label}</a>`:'';
     }).join('');
     const home=data.sections.find(x=>x.type==='hero')?.id||data.sections[0]?.id||'home';
+    const contact=data.sections.find(x=>x.type==='contact');
+    const contactLink=contact? `<a class="header-quote" href="#${esc(contact.id)}">Contact ${icon('arrow')}</a>`:'';
+    const mobileContact=contact? `<a href="#${esc(contact.id)}">Contact</a>`:'';
     return `<a class="skip-link" href="#main">Skip to content</a>
       <header class="site-header"><div class="header-inner"><a class="brand-link" href="#${esc(home)}" aria-label="${esc(data.business)} home">${brand(data)}</a>
         <nav class="desktop-nav" aria-label="Main navigation">${nav}</nav>
-        <a class="header-quote" href="${quote(data)}">Get a quote ${icon('arrow')}</a>
-        <details class="mobile-nav"><summary aria-label="Open navigation">${icon('menu')}</summary><nav aria-label="Mobile navigation">${nav}<a href="${quote(data)}">Get a quote</a></nav></details>
+        ${contactLink}
+        <details class="mobile-nav"><summary>${icon('menu')}<span>Menu</span></summary><nav aria-label="Mobile navigation">${nav}${mobileContact}</nav></details>
       </div></header>
-      <main id="main">${data.sections.map(s=>renderSection(s,data,resolve)).join('')}</main>
-      <footer class="site-footer"><div class="container footer-inner"><div><a class="brand-link" href="#${esc(home)}" aria-label="${esc(data.business)} home">${brand(data)}</a><p>${esc(data.location)} · NY / CT / NJ</p></div>
+      <main id="main" tabindex="-1">${data.sections.map(s=>renderSection(s,data,resolve)).join('')}</main>
+      <footer class="site-footer"><div class="container footer-inner"><div>${brand(data)}<p>${esc(data.location)} · NY / CT / NJ</p></div>
         <div class="footer-links"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="editor.html">Site editor</a></div>
         <p class="footer-copy">© ${new Date().getFullYear()} ${esc(data.business)}</p></div></footer>`;
   }

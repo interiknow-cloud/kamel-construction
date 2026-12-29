@@ -4,8 +4,8 @@ window.KAMEL_SITE = {
   "email": "Ujkakol@aol.com",
   "location": "Yonkers, NY",
   "siteUrl": "https://interiknow-cloud.github.io/kamel-construction/",
-  "seoTitle": "Kamel Construction | Masonry & Concrete Contractor in Yonkers, NY",
-  "description": "Kamel Construction provides brickwork, pointing, concrete, basement and property repairs in Yonkers, Westchester and the NY, CT and NJ tri-state area.",
+  "seoTitle": "Kamel Construction | General Contractor in Yonkers, NY",
+  "description": "Kamel Construction is a Yonkers general contractor specializing in masonry and concrete. We handle brickwork, pointing, basement and property repairs across NY, CT and NJ.",
   "socialImage": "assets/social-preview.png",
   "colors": {
     "red": "#c52b25",
@@ -15,12 +15,12 @@ window.KAMEL_SITE = {
     {
       "id": "home",
       "type": "hero",
-      "eyebrow": "YONKERS, NY · TRI-STATE AREA",
-      "title": "Masonry & concrete work done right.",
-      "text": "Brickwork, pointing, concrete and property repairs across New York, Connecticut and New Jersey.",
+      "eyebrow": "MASONRY & CONCRETE SPECIALISTS",
+      "title": "General contracting",
+      "text": "Kamel Construction is a general contractor specializing in masonry and concrete. We serve Yonkers, Westchester and the wider New York, Connecticut and New Jersey area.",
       "image": "assets/brick-walkway.jpg",
       "alt": "Red brick walkway being laid beside a stone border",
-      "caption": "Brick walkway installation",
+      "caption": "Brick walkway",
       "button": "Request a quote"
     },
     {
@@ -28,7 +28,7 @@ window.KAMEL_SITE = {
       "type": "services",
       "eyebrow": "OUR SERVICES",
       "title": "Construction services",
-      "text": "From small repairs to larger projects, explore the work we handle.",
+      "text": "Our work includes brick walls, sidewalks, stairs, basements, roofs and painting.",
       "items": [
         {
           "title": "Brickwork & replacement",
@@ -37,12 +37,12 @@ window.KAMEL_SITE = {
         },
         {
           "title": "Pointing & repointing",
-          "text": "Renew worn mortar joints and restore masonry.",
+          "text": "Replace worn mortar between bricks.",
           "icon": "pointing"
         },
         {
           "title": "Concrete & sidewalks",
-          "text": "Concrete repairs, sidewalks and concrete stairs.",
+          "text": "Repair sidewalks, concrete stairs and other concrete surfaces.",
           "icon": "concrete"
         },
         {
@@ -52,17 +52,17 @@ window.KAMEL_SITE = {
         },
         {
           "title": "Block walls",
-          "text": "Block wall construction and repairs.",
+          "text": "Build and repair concrete block walls.",
           "icon": "wall"
         },
         {
           "title": "Roof repair & leaks",
-          "text": "Repairs for leaking roofs and damaged areas.",
+          "text": "Repair roof leaks and damaged areas.",
           "icon": "roof"
         },
         {
           "title": "Painting",
-          "text": "Interior and exterior painting work.",
+          "text": "Painting and touch-ups.",
           "icon": "paint"
         }
       ]
@@ -71,8 +71,8 @@ window.KAMEL_SITE = {
       "id": "our-work",
       "type": "projects",
       "eyebrow": "OUR WORK",
-      "title": "Work in progress",
-      "text": "A look at masonry and concrete work from the job site.",
+      "title": "Project photos & video",
+      "text": "See brick paving, steel reinforcement and concrete stair work.",
       "items": [
         {
           "title": "Brick walkway installation",
@@ -88,7 +88,7 @@ window.KAMEL_SITE = {
         },
         {
           "title": "Concrete stair work",
-          "text": "Silent site clip showing concrete and temporary timber stair forms.",
+          "text": "Wet concrete around temporary timber stair forms. This clip has no sound.",
           "mediaType": "video",
           "silent": true,
           "image": "assets/concrete-work.webm",
@@ -101,8 +101,8 @@ window.KAMEL_SITE = {
       "id": "service-area",
       "type": "area",
       "eyebrow": "SERVICE AREA",
-      "title": "Based in Yonkers. Serving the tri-state.",
-      "text": "We work throughout Westchester and across New York, Connecticut and New Jersey.",
+      "title": "Areas we serve",
+      "text": "Based in Yonkers, we serve Westchester County and work across New York, Connecticut and New Jersey.",
       "places": [
         "Yonkers",
         "Westchester County",
@@ -115,8 +115,8 @@ window.KAMEL_SITE = {
       "id": "contact",
       "type": "contact",
       "eyebrow": "GET IN TOUCH",
-      "title": "Have a project in mind?",
-      "text": "Tell us about the work you need, your location and any details that will help us understand the job.",
+      "title": "Request a quote",
+      "text": "Email us with your project location, the work you need and your timeline.",
       "button": "Email for a quote"
     }
   ]
